@@ -1,0 +1,81 @@
+{
+  "title": "Multi-Agent Platform",
+  "uid": "agent-platform",
+  "schemaVersion": 38,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Workflow Success Rate",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+      "targets": [
+        {
+          "expr": "rate(workflow_total{status='completed'}[5m]) / rate(workflow_total[5m]) * 100",
+          "legendFormat": "Success %"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Active Workflows",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+      "targets": [{"expr": "workflow_active", "legendFormat": "Active"}]
+    },
+    {
+      "id": 3,
+      "title": "Agent Latency (p99)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.99, rate(agent_latency_seconds_bucket[5m]))",
+          "legendFormat": "{{agent_name}} p99"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "LLM Token Usage",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+      "targets": [
+        {
+          "expr": "rate(llm_tokens_used_total[5m])",
+          "legendFormat": "{{model}} {{type}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Tool Call Rate",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 12},
+      "targets": [
+        {
+          "expr": "rate(tool_calls_total[5m])",
+          "legendFormat": "{{tool_name}} ({{status}})"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Validation Pass Rate",
+      "type": "gauge",
+      "gridPos": {"h": 8, "w": 6, "x": 12, "y": 12},
+      "targets": [
+        {
+          "expr": "rate(validation_results_total{result='pass'}[5m]) / rate(validation_results_total[5m]) * 100",
+          "legendFormat": "Pass %"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "DLQ Messages",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 6, "x": 18, "y": 12},
+      "targets": [{"expr": "sum(kafka_dlq_messages_total)", "legendFormat": "DLQ Total"}]
+    }
+  ]
+}
